@@ -1,12 +1,9 @@
+-- Grounded in astral-kit (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def astral_kitUnitCostWei : Nat := 100000
+def astral_kitMaxCap : Nat := 10000
+def astral_kitDecimals : Nat := 18
+inductive AstralKitErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
